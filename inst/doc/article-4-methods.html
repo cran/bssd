@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>4. Methods</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">4. Methods</h1>
+
+
+
+<div id="map-method-for-generating-a-prior-from-historical-data" class="section level3">
+<h3>MAP method for generating a prior from historical data</h3>
+<p>As detailed in Brock <em>et al.</em> (2022), the core model used in
+this package is:</p>
+<p><span class="math display">\[\log{(-\log{(1 - \pi_{ij})})} =
+\alpha_{j} + \log{(T_{ij})}\]</span></p>
+<p>where <span class="math inline">\(\pi_{ij}\)</span> is the
+probability of event in study <span class="math inline">\(j\)</span>,
+adjusted for the time-at-risk of patient <span class="math inline">\(i\)</span>, <span class="math inline">\(T_{ij}\)</span>. This model is equivalent to:</p>
+<p><span class="math display">\[\log(\lambda_{j}) =
+\alpha_{j}\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\lambda_{j} = -\log(1 - \pi_{ij}) /
+T_{ij}\]</span></p>
+<p>is the hazard of event, assumed constant through time. We have a
+regression model, where the values <span class="math inline">\(\lambda_j\)</span> must be best derived to fit the
+aggregate patients in each study.</p>
+<p>Let <span class="math inline">\(\pi_{j}\)</span> be the probability
+of event <em>in unit time</em> in study <span class="math inline">\(j\)</span>. Then the relation <span class="math inline">\(\lambda_j = -\log(1 - \pi_j)\)</span> yields <span class="math inline">\(\pi_j = 1 - \exp(-\lambda_j)\)</span>.</p>
+<p>If we apply the hierarchical distribution:</p>
+<p><span class="math display">\[\pi_{j} \sim Beta(abN,
+(1-a)bN)\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is the total number of
+patients in the historical studies, and <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are hyperparameters, we have a
+random-effects model that assumes the event probabilities in unit time
+are exchangeable across studies.</p>
+<p>To illustrate the role of <span class="math inline">\(a\)</span> and
+<span class="math inline">\(b\)</span>, consider that the effective
+sample size of this distribution is <span class="math inline">\(abN +
+(1-a)bN = bN\)</span>, i.e., <span class="math inline">\(b\)</span> is a
+discount to the historical data, taking values on <span class="math inline">\((0, 1)\)</span>. Furthermore, the mean of this
+distribution is <span class="math inline">\(abN / bN = a\)</span>. Thus,
+<span class="math inline">\(a\)</span> is the expected probability of
+event in unit time, and once again <span class="math inline">\(a\)</span> is bound to the range <span class="math inline">\((0, 1)\)</span>. Hyperpriors <span class="math inline">\(a \sim Beta(a_\alpha, a_\beta)\)</span> and <span class="math inline">\(b \sim Beta(b_\alpha, b_\beta)\)</span> are
+natural choices to enforce these ranges.</p>
+<p>The parameter of interest is <span class="math inline">\(\pi^* \sim
+Beta(abN, (1-a)bN)\)</span>. We then use <span class="math inline">\(p(a)\)</span> and <span class="math inline">\(p(b)\)</span> (the distributions of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>) to derive unconditional distribution
+of <span class="math inline">\(\pi^*\)</span>:</p>
+<p><span class="math display">\[p(\pi^*) = \int \int p(\pi^* |\, a, b)
+\, p(a) \, p(b) \, da \, db\]</span></p>
+<p>This distribution will serve as an informative prior on the event
+probability in unit time under placebo in the current study. In
+practice, this distribution is observable only as MCMC samples, to which
+a beta mixture distribution is fit to obtain a tractable analytical
+prior to be used in further analysis.</p>
+<p>If data is available, an analogous method can be used to create a
+prior for the active arm in the current study. Alternatively, an
+uninformative prior could be used for the active arm.</p>
+</div>
+<div id="chi-squared-method-for-generating-a-prior-from-historical-data" class="section level3">
+<h3>Chi-squared method for generating a prior from historical data</h3>
+<p>We might wish to use an alternative method to specify a prior. In the
+so-called <em>chi-squared method</em>, we iteratively use a chi-squared
+test to detect heterogeneity in the adverse event rates in the
+historical studies.</p>
+<p>A complication to using this method is that the historical studies
+will generally have been conducted for different lengths of time. To
+test for heterogeneity in the historical studies, we require that the
+adverse event rates are standardized in some sense, to ensure valid
+comparability.</p>
+<p>Let the number of patients in historical study <span class="math inline">\(j\)</span> be <span class="math inline">\(n_j\)</span>, with <span class="math inline">\(y_j\)</span> experiencing at least one instance of
+an adverse event of interest. The naive event rates <span class="math inline">\(r_j = y_j / n_j\)</span> will be affected by the
+length of time patients received therapy (i.e. were at risk) in trial
+<span class="math inline">\(j\)</span>, <span class="math inline">\(t_j\)</span>. To adjust for this, we calculate the
+standardized event counts that would be expected had each trial used
+time-at-risk, <span class="math inline">\(t^*\)</span>:</p>
+<p><span class="math display">\[y^*_j = n_j \left(1 - \left(1 - \left(
+\frac{y_j}{n_j} \right) \right)^{t^* / t_j} \right)\]</span></p>
+<p>After this transformation, the standardized event rates <span class="math inline">\(r_j^* = y_j^* / n_j\)</span> will be comparable
+because they each express a rate over a period <span class="math inline">\(t^*\)</span>. We then test for a heterogeneity in
+the <span class="math inline">\(y_j^*\)</span> and <span class="math inline">\(n_j\)</span> pairs using a chi-squared test. If
+this test rejects the null hypothesis of homogeneity, we remove the
+trial <span class="math inline">\(j\)</span> that appears to be the
+largest outlier (i.e. the number of events is furthest from that which
+is expected), and re-run the test. If this test does not reject the
+null, we effectively infer homogeneity and take <span class="math inline">\(\sum_{j} y_j^*\)</span> and <span class="math inline">\(\sum_{j} n_j - y_j^*\)</span> as the two shape
+parameters for a Beta prior distribution on the event rate in the
+ongoing study.</p>
+<p>As above, we generally use this method to create a prior on the event
+rate in the placebo arm but the same approach could be used to create a
+prior on the experimental arm.</p>
+</div>
+<div id="bssd-analysis-for-an-ongoing-study" class="section level3">
+<h3>BSSD analysis for an ongoing study</h3>
+<p>We use equivalent model forms to those introduced above to conduct
+the Bayesian safety signal analysis in an ongoing or current study:</p>
+<p><span class="math display">\[\log{(-\log{(1 - \pi_A)})} = \alpha_A +
+\log{(T_{j})}\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\log{(-\log{(1 - \pi_C)})} = \alpha_C +
+\log{(T_{j})}\]</span></p>
+<p>where <span class="math inline">\(\pi_A\)</span> is the probability
+of adverse event in unit time under the active therapy, <span class="math inline">\(\pi_C\)</span> is the same under placebo therapy,
+and <span class="math inline">\(T_j\)</span> is time-at-risk for patient
+<span class="math inline">\(j\)</span> (allocated to a possibly unknown
+therapy). We can place priors on <span class="math inline">\(\pi_A\)</span> and <span class="math inline">\(\pi_C\)</span> using the MAP method above if data
+is available and an informative prior is desirable. Naturally, other
+methods are available. For the active arm, we might prefer a traditional
+uninformative prior.</p>
+<p>Fitting this model is relatively simple when we know the treatment
+allocations. It is more complex, however, to fit this model in a blinded
+setting, where the treatment allocations are unknown. To overcome this,
+we use a mixture likelihood where each patient is considered to have
+been potentially allocated to the active and placebo treatments,
+weighted by the known randomisation probabilities. The <code>bssd</code>
+package handles this complication for you.</p>
+<p>From a Bayesian perspective, we conclude a safety signal exists
+if</p>
+<p><span class="math display">\[ Prob(\pi_A &gt; \pi_C | X) &gt;
+\gamma_0\]</span></p>
+<p>where <span class="math inline">\(X\)</span> represents the interim
+study data, and <span class="math inline">\(\gamma_0\)</span> is a
+critical threshold between 0 and 1. Greater values of <span class="math inline">\(\gamma_0\)</span> reflect that greater certainty
+is required to conclude a safety signal exists.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

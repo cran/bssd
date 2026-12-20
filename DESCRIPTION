@@ -1,0 +1,72 @@
+Package: bssd
+Title: Bayesian Safety Signal Detection
+Version: 0.5.2
+Authors@R: 
+    c(
+    person(given = "Kristian",
+           family = "Brock",
+           role = c("aut"),
+           email = "kristian.brock@gmail.com",
+           comment = c(ORCID = "0000-0002-3921-0166")),
+    person(given = "Chen",
+           family = "Chen",
+           role = c("aut"),
+           email = "chen.chen@ucb.com"),
+    person(given = "Greg",
+           family = "Fuller",
+           role = c("aut"),
+           email = "greg.fuller@ucb.com"),
+    person(given = "Marianna",
+           family = "Grinberg",
+           role = c("aut"),
+           email = "marianna.grinberg@ucb.com"),
+    person(given = "Jesus",
+           family = "Minguez",
+           role = c("aut"),
+           email = "jesus.minguez@ucb.com"),
+    person(given = "Iolo",
+           family = "Williams",
+           role = c("aut"),
+           email = "iolo.williams@ucb.com"),
+    person(given = "Nils",
+           family = "Penard",
+           role = c("aut", "cre"),
+           email = "nils.penard@ucb.com"),
+    person("UCB S.A., Belgium", role = c("cph", "fnd"))
+    )
+Description: Fits Bayesian models to analyze safety signals in clinical trial 
+    datasets, including meta-analytic methods. 
+    For more details see 
+    Kristian Brock, Chen Chen, Shuyen Ho, Greg Fuller, Jared Woolfolk, Cindy McShea and Nils Penard (2023) <doi:10.1002/pst.2278>.
+License: Apache License (>= 2)
+URL: https://openpharma.github.io/bssd/
+BugReports: https://github.com/openpharma/bssd/issues/
+NeedsCompilation: yes
+SystemRequirements: GNU make
+Encoding: UTF-8
+Biarch: true
+Depends: R (>= 4.1.0)
+Imports: methods, Rcpp (>= 0.12.0), RcppParallel (>= 5.0.1), rstan (>=
+        2.18.1), rstantools (>= 2.1.1), RBesT, dplyr, forcats, ggplot2,
+        magrittr, tidyr, purrr, stringr, tibble, HDInterval
+LinkingTo: BH (>= 1.66.0), Rcpp (>= 0.12.0), RcppEigen (>= 0.3.3.3.0),
+        RcppParallel (>= 5.0.1), rstan (>= 2.18.1), StanHeaders (>=
+        2.18.0)
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Contact: Nils Penard [nils.penard@ucb.com]
+Config/roxygen2/version: 8.1.1
+Language: en-US
+Packaged: 2026-11-25 07:47:04 UTC; nils
+Author: Kristian Brock [aut] (ORCID: <https://orcid.org/0000-0002-3921-0166>),
+  Chen Chen [aut],
+  Greg Fuller [aut],
+  Marianna Grinberg [aut],
+  Jesus Minguez [aut],
+  Iolo Williams [aut],
+  Nils Penard [aut, cre],
+  UCB S.A., Belgium [cph, fnd]
+Maintainer: Nils Penard <nils.penard@ucb.com>
+Repository: CRAN
+Date/Publication: 2026-12-20 20:20:16 UTC
